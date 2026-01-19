@@ -24,6 +24,12 @@ import {
   AlertTriangle
 } from 'lucide-react';
 
+const TRY_VELOCITY_URL = 'https://tryvelocity.app';
+
+const goToTryVelocity = () => {
+  window.location.href = TRY_VELOCITY_URL;
+};
+
 // --- Component Patterns ---
 
 const Button = ({ children, variant = 'primary', className = '', icon: Icon, ...props }) => {
@@ -132,8 +138,8 @@ const Navbar = () => {
               {item}
             </button>
           ))}
-          <Button variant="secondary" className="px-5 py-2 text-sm h-10">Sign In</Button>
-          <Button variant="primary" className="px-5 py-2 text-sm h-10">Get Started</Button>
+          <Button variant="secondary" className="px-5 py-2 text-sm h-10" onClick={goToTryVelocity}>Sign In</Button>
+          <Button variant="primary" className="px-5 py-2 text-sm h-10" onClick={goToTryVelocity}>Get Started</Button>
         </div>
 
         {/* Mobile Toggle */}
@@ -165,8 +171,8 @@ const Navbar = () => {
                 </button>
               ))}
               <div className="pt-4 space-y-3">
-                <Button variant="secondary" className="w-full justify-center">Sign In</Button>
-                <Button variant="primary" className="w-full justify-center">Get Started</Button>
+                <Button variant="secondary" className="w-full justify-center" onClick={goToTryVelocity}>Sign In</Button>
+                <Button variant="primary" className="w-full justify-center" onClick={goToTryVelocity}>Get Started</Button>
               </div>
             </div>
           </motion.div>
@@ -342,7 +348,7 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
-            <Button variant="ghost" className="w-full">Get Started</Button>
+            <Button variant="ghost" className="w-full" onClick={goToTryVelocity}>Get Started</Button>
           </Card>
 
           {/* Pro */}
